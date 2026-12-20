@@ -32,6 +32,14 @@ h1{font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spac
 .seg input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
 .btn{border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
 .top .btn{background:#fff;color:#1f47c9}
+.top{padding-bottom:0}
+.tabs{max-width:1240px;margin:22px auto 0;display:flex;gap:6px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:12px 12px 0 0;padding:10px 20px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer;text-align:left}
+.tabs button small{font-weight:400;font-size:13px;opacity:.85}
+.tabs button:hover{background:rgba(255,255,255,.22)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button[aria-selected=true] small{color:var(--mute);opacity:1}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tbtn{display:flex;gap:8px;align-items:center;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:500;cursor:pointer}
 .tbtn:hover{background:rgba(255,255,255,.12)}
 .tbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -47,7 +55,7 @@ th,td{border:1px solid var(--line);padding:10px 12px;text-align:center}
 thead th{background:var(--soft);font-weight:700}
 .data td{font:700 24px/1.2 "Nanum Myeongjo",serif;font-variant-numeric:tabular-nums}
 .note{font:14px/1.6 "Nanum Myeongjo",serif;color:var(--mute);margin:10px 0 0}
-.stat{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.stat{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--bink)}
 .stat b{text-align:right;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -61,7 +69,17 @@ thead th{background:var(--soft);font-weight:700}
 @media(prefers-reduced-motion:reduce){.pen path{animation:none;stroke-dashoffset:0}}
 .stem{font:17px/1.7 "Nanum Myeongjo",serif;margin:4px 0 12px}
 .tag{display:inline-block;font:500 13px "Noto Sans KR",sans-serif;color:var(--bink);background:var(--soft);border-radius:6px;padding:1px 8px;margin-right:6px}
-.opts{display:grid;gap:8px;padding-left:48px}
+.opts{display:grid;gap:10px;padding-left:48px}
+.olist{display:grid;gap:8px}
+.combo{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr))}
+.bogi::before{content:"< 보 기 >";display:block;text-align:center;font-weight:700;margin-bottom:4px}
+.pts{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute);white-space:nowrap}
+.gbox{margin:0 0 14px 48px;padding:14px;border:1px solid var(--line);border-radius:10px}
+.gw{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.gcap{margin:0;text-align:center;font-weight:700}
+.fig.gfig{min-height:270px}
+.gbox .note{margin-top:6px}
+.gbox.gtop{margin:0 0 24px;padding:18px 20px}
 .opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;font-family:"Nanum Myeongjo",serif}
 .opt input{width:18px;height:18px;accent-color:var(--bink);flex:none}
 .opt:has(input:checked){border-color:var(--bink);background:var(--soft)}
@@ -94,7 +112,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px}
 svg text{font:14px "Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .hlc{background:var(--hl)}
 .scroll{overflow-x:auto}
-@media(max-width:600px){.opts,.foot{padding-left:0}.exp{margin-left:0}th,td{padding:8px 6px}.data td{font-size:20px}}
+@media(max-width:600px){.opts,.foot{padding-left:0}.gbox{margin-left:0;padding:8px}.exp{margin-left:0}th,td{padding:8px 6px}.data td{font-size:20px}}
 </style>
 </head>
 <body>
@@ -118,6 +136,10 @@ svg text{font:14px "Noto Sans KR",sans-serif;fill:var(--ink);paint-order:stroke;
     <button class="btn" id="newBtn">새 문제</button>
     <button class="tbtn" id="themeBtn" aria-label="화면 밝기 전환"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span>다크 모드</span></button>
   </div>
+</div>
+<div class="tabs" role="tablist" aria-label="문제 모드">
+  <button role="tab" data-tab="practice" aria-selected="true">기본 연습<small>11가지 유형 · 6문항</small></button>
+  <button role="tab" data-tab="exam" aria-selected="false">그래프 · 이익량 · 교환비<small>절대·비교 우위와 기회비용 응용 6문항</small></button>
 </div></header>
 
 <main class="sheet">
@@ -161,9 +183,11 @@ const ft=f=>f.d===1?''+f.n:f.n+'/'+f.d;
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b)};
 const C=['갑국','을국'],K='ㄱㄴㄷㄹ';
 const PAIRS=[['X재','Y재'],['쌀','옷'],['자동차','반도체'],['밀','커피'],['치즈','와인'],['신발','시계']];
-const TAGS={abs:'절대 우위',oc:'기회비용',comp:'비교 우위',tot:'교환 비율',gain:'무역 이익',prod:'생산·특화',mix:'종합 판단'};
-const QT={abs:'절대 우위',abs2:'절대 우위',oc:'기회비용',comp:'비교 우위',tot:'교환 비율',who:'교환 비율',tchg:'교역 조건 변화',gain:'무역 이익',max:'최대 생산량',spec:'특화와 생산',mix:'종합 판단'};
-const CAT={abs2:'abs',who:'tot',tchg:'tot',max:'prod',spec:'prod'};
+const TAGSET={practice:{abs:'절대 우위',oc:'기회비용',comp:'비교 우위',tot:'교환 비율',gain:'무역 이익',prod:'생산·특화',mix:'종합 판단'},
+  exam:{graph:'그래프 해석',gain:'무역 이익량',tot:'교환 비율'}};
+const QTSET={practice:{abs:'절대 우위',abs2:'절대 우위',oc:'기회비용',comp:'비교 우위',tot:'교환 비율',who:'교환 비율',tchg:'교역 조건 변화',gain:'무역 이익',max:'최대 생산량',spec:'특화와 생산',mix:'종합 판단'},
+  exam:{g1:'그래프 해석 · 비교 우위',g2:'그래프 해석 · 기회비용',n1:'무역 이익량',n2:'무역 이익량',x1:'교환 비율',x2:'교환 비율 · 비교 우위'}};
+const CATSET={practice:{abs2:'abs',who:'tot',tchg:'tot',max:'prod',spec:'prod'},exam:{g1:'graph',g2:'graph',n1:'gain',n2:'gain',x1:'tot',x2:'tot'}};
 const nf=x=>x.toLocaleString('ko-KR');
 let P,Q,S;
 
@@ -183,8 +207,9 @@ function gen(mode,max){
     for(const d of[1,2,4])for(let n=1;n<=60;n++){const r=F(n,d);if(r.d===d&&val(r)>val(lo)&&val(r)<val(hi))c.push(r)}
     if(!c.length)continue;
     const dm=Math.min(...c.map(r=>r.d)),r=pick(c.filter(x=>x.d===dm)),oE=xi?oB:oA,base=lcm(r.d,oE.d);
-    let n=base*ri(1,3);if(n>40)n=base;if(n<2)n=ri(2,5);
-    const L=m==='cost'?[2*lcm(v[0],v[1]),2*lcm(v[2],v[3])]:[2*ri(1,5),2*ri(1,5)];
+    let n=base*ri(1,3);if(n>40)n=base;if(n<2)n=ri(2,5);if(max>10)n*=10*ri(1,4);
+    const mu=()=>max>10?10*ri(1,3):ri(2,4);
+    const L=m==='cost'?[2*lcm(v[0],v[1])*mu(),2*lcm(v[2],v[3])*mu()]:[2*ri(1,5)*(max>10?1:ri(1,2)),2*ri(1,5)*(max>10?1:ri(1,2))];
     return{m,v,oc:[oA,oB],lo,hi,xi,r,n,cs:c,L,G:pick(PAIRS)};
   }
 }
@@ -211,7 +236,125 @@ function compWhy(){
 
 const maxP=(k,g)=>P.m==='cost'?P.L[k]/P.v[2*k+g]:P.L[k]*P.v[2*k+g];
 const outside=()=>F(Math.floor(val(P.hi))+(val(P.hi)%1?1:2));
-function build(){
+const MK='①②③④⑤';
+const domC=()=>[0,1].find(k=>absW(0)===k&&absW(1)===k);
+const compShort=()=>`${P.G[0]} 1개의 기회비용은 갑국 ${P.G[1]} ${fd(P.oc[0])}개, 을국 ${fd(P.oc[1])}개다. 더 작은 ${jo(C[P.xi],'이','가')} ${P.G[0]}, ${jo(C[1-P.xi],'이','가')} ${P.G[1]}에 비교 우위를 가진다.`;
+function pickS(list,nT,nF){
+  for(let t=0;t<30;t++){
+    const s=shuf(list.slice()),out=[],used=new Set(),txt=new Set();
+    for(const pass of[0,1])for(const x of s){
+      const need=x.ok?nT:nF;
+      if(out.filter(y=>y.ok===x.ok).length>=need||txt.has(x.t)||(pass===0&&used.has(x.grp)))continue;
+      out.push(x);used.add(x.grp);txt.add(x.t);
+    }
+    if(out.length===nT+nF)return shuf(out);
+  }
+  return null;
+}
+function bogiQ(st){
+  const key=st.map((x,i)=>x.ok?i:-1).filter(i=>i>=0),pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  const drop=pick(pairs.filter(p=>p.join()!==key.join())),opts=pairs.filter(p=>p!==drop);
+  return{type:'c',bogi:st.map(x=>x.t),opts:opts.map(p=>p.map(i=>K[i]).join(', ')),ans:opts.findIndex(p=>p.join()===key.join()),wans:key,combo:true,
+    exp:st.map((x,i)=>`<p><b>${K[i]}. ${x.ok?'옳음':'틀림'}</b> — ${x.why}</p>`).join('')};
+}
+function numMC(ans,wr,u){
+  const a=val(ans),set=new Map([[a,ans]]);
+  for(const w of wr){const v=val(w);if(v>0&&!set.has(v)&&set.size<5)set.set(v,w)}
+  let k=1;while(set.size<5){const v=F(Math.round(a*(1+.5*k)));if(val(v)>0&&!set.has(val(v)))set.set(val(v),v);k++}
+  const vs=[...set.values()].sort((x,y)=>val(x)-val(y));
+  return{opts:vs.map(v=>`${u} ${fd(v)}개`),ans:vs.findIndex(v=>val(v)===a)};
+}
+function scen(){
+  const E=P.xi,I=1-E,Xc=maxP(E,0),Yc=maxP(I,1),r=val(P.r),step=lcm(P.r.d,S.max>10?10:1),cs=[];
+  for(let x=step;x<Xc&&x*r<Yc;x+=step)cs.push(x);
+  const em=cs.length?cs[cs.length-1]:P.r.d,mid=cs.filter(x=>x>=.25*em&&x<=.75*em);
+  const e=pick(mid.length?mid:cs.length?cs:[P.r.d]),er=e*r;
+  P.e=e;P.A=[0,1].map(k=>[maxP(k,0)/2,maxP(k,1)/2]);
+  P.B=[];P.B[E]=[Xc-e,er];P.B[I]=[e,Yc-er];
+}
+function buildExam(){
+  const G=P.G,W=S.style==='write',ex=C[P.xi],im=C[1-P.xi],G0=G[0],G1=G[1],dom=domC(),q=[];
+  scen();
+  const bogiStem=s=>W?`${s} 옳은 설명을 &lt;보기&gt;에서 모두 골라 기호를 쓰시오.`:`${s} 옳은 설명만을 &lt;보기&gt;에서 있는 대로 고른 것은?`;
+  const toW=o=>W&&o.combo?Object.assign(o,{type:'w',opts:o.bogi,bogi:null,ans:o.wans}):o;
+  const GS='그래프는 갑국과 을국의 생산 가능 곡선과 교역 전 소비점(A), 교역 후 소비점(B)을 나타낸다. 양국은 비교 우위 재화에 완전 특화하여 서로 교역하였다.';
+  const E=P.xi,I=1-E,e=P.e,er=mul(F(e),P.r);
+
+  // 그래프 해석: 절대·비교 우위, 기회비용을 그래프에서 읽기
+  const L3=[];
+  for(const k of[0,1]){const o=P.oc[k],st=x=>`그래프에서 ${C[k]}의 ${G0} 1개 생산의 기회비용은 ${G1} ${fd(x)}개이다.`;
+    const why=`${C[k]}의 생산 가능 곡선은 ${G0} ${nf(maxP(k,0))}개와 ${G1} ${nf(maxP(k,1))}개를 잇는다. 기울기(기회비용) = ${nf(maxP(k,1))}÷${nf(maxP(k,0))} = ${G1} ${fd(o)}개.`;
+    L3.push({grp:'slope'+k,t:st(o),ok:true,why});
+    const w=val(inv(o))!==val(o)?inv(o):P.oc[1-k];if(val(w)!==val(o))L3.push({grp:'slope'+k,t:st(w),ok:false,why});}
+  for(const k of[0,1])for(const g of[0,1])L3.push({grp:'sp'+k,t:`교역 후 ${jo(C[k],'은','는')} ${G[g]} 생산에 완전 특화하였다.`,ok:comp(k)===g,
+    why:`${G0} 1개의 기회비용이 더 작은 ${C[P.xi]}이 ${G0}, ${C[1-P.xi]}이 ${G1}에 비교 우위가 있어 그 재화에 특화한다. (${compShort()})`});
+  for(const k of[0,1])L3.push({grp:'cmp'+k,t:`${C[k]}의 ${G0} 생산 기회비용은 ${C[1-k]}보다 작다.`,ok:val(P.oc[k])<val(P.oc[1-k]),why:compShort()});
+  if(dom!==undefined)L3.push({grp:'dom',t:`${jo(C[1-dom],'은','는')} 두 재화 모두 절대 우위가 없으므로 교역 후 소비점 B가 생산 가능 곡선 안쪽에 있다.`,ok:false,why:`절대 우위가 없어도 비교 우위 재화(${G[comp(1-dom)]})에 특화해 교역하면 B는 생산 가능 곡선 바깥에 놓인다.`});
+  const wrongE=P.B[E][0]!==e?P.B[E][0]:e*2;
+  L3.push({grp:'ex',t:`${jo(C[E],'은','는')} ${G0} ${nf(e)}개를 수출하였다.`,ok:true,why:`${C[E]}은 ${G0}를 ${nf(maxP(E,0))}개 생산하고 B점에서 ${nf(P.B[E][0])}개를 소비하므로 ${nf(e)}개를 수출했다.`});
+  L3.push({grp:'ex',t:`${jo(C[E],'은','는')} ${G0} ${nf(wrongE)}개를 수출하였다.`,ok:false,why:`수출량은 생산량 ${nf(maxP(E,0))}개에서 소비량 ${nf(P.B[E][0])}개를 뺀 ${nf(e)}개다.`});
+  for(const k of[0,1])for(const g of[0,1]){const d=P.B[k][g]-P.A[k][g];if(d===0)continue;const why=`${C[k]}의 ${G[g]} 소비량: A ${nf(P.A[k][g])}개 → B ${nf(P.B[k][g])}개.`;
+    L3.push({grp:'cs'+k+g,t:`교역 후 ${C[k]}의 ${G[g]} 소비량은 교역 전보다 ${d>0?'증가':'감소'}하였다.`,ok:true,why});
+    L3.push({grp:'cs'+k+g,t:`교역 후 ${C[k]}의 ${G[g]} 소비량은 교역 전보다 ${d>0?'감소':'증가'}하였다.`,ok:false,why});}
+  for(const k of[0,1])L3.push({grp:'out'+k,t:`교역 후 ${C[k]}의 소비점 B는 생산 가능 곡선 ${rnd()<.5?'바깥쪽':'안쪽'}에 있다.`,ok:null,why:'비교 우위 재화에 특화해 기회비용보다 유리한 비율로 교환하면, 두 나라 모두 생산 가능 곡선 바깥쪽에서 소비할 수 있다.'});
+  L3.forEach(x=>{if(x.ok===null)x.ok=x.t.includes('바깥쪽')});
+  const q1=pickS(L3,2,2);
+  q.push(toW(Object.assign(bogiQ(q1),{id:'g1',pts:3,graph:true,stem:bogiStem(`${GS} 이에 대한`)})));
+  if(W){const k=ri(0,1),g=ri(0,1);
+    q.push({id:'g2',pts:2,type:'n',graph:true,stem:`${GS} 그래프에서 ${C[k]}의 ${G[g]} 1개 생산의 기회비용은 ${G[1-g]} 몇 개인가?`,ans:occ(k,g),unit:`개 (${G[1-g]})`,
+      exp:`<p>생산 가능 곡선의 기울기가 기회비용이다. ${C[k]}: ${G0} 최대 ${nf(maxP(k,0))}개, ${G1} 최대 ${nf(maxP(k,1))}개.</p><p>${G[g]} 1개의 기회비용 = ${nf(maxP(k,1-g))}÷${nf(maxP(k,g))} = <mark>${G[1-g]} ${fd(occ(k,g))}개</mark></p>`});
+  }else{
+    const used=new Set(q1.map(x=>x.t)),s=pickS(L3.filter(x=>!used.has(x.t)),1,4)||pickS(L3,1,4);
+    q.push({id:'g2',pts:2,type:'c',graph:true,stem:`${GS} 이에 대한 설명으로 옳은 것은?`,opts:s.map(x=>x.t),ans:s.findIndex(x=>x.ok),
+      exp:s.map((x,i)=>`<p><b>${MK[i]} ${x.ok?'옳음':'틀림'}</b> — ${x.why}</p>`).join('')});
+  }
+
+  // 무역 이익량: 기회비용과 교환 비율의 차이로 계산
+  const V=[];
+  {const n=P.n,g=mul(F(n),sub(P.r,P.lo));
+   V.push({stem:`교환 비율이 ${G0} 1개 = ${G1} ${fd(P.r)}개일 때, ${jo(ex,'이','가')} ${G0} ${nf(n)}개를 수출하여 얻는 무역 이익은? (같은 노동으로 ${jo(G1,'을','를')} 직접 생산했을 때와 비교)`,ans:g,
+     wr:[mul(F(n),P.r),mul(F(n),P.lo),mul(F(n),sub(P.hi,P.lo)),mul(F(n),sub(P.hi,P.r))],u:G1,
+     exp:`<p>${ocWhy(P.xi,0)}</p><p>직접 생산: ${G1} ${nf(n)}×${fd(P.lo)} = ${fd(mul(F(n),P.lo))}개, 교역: ${nf(n)}×${fd(P.r)} = ${fd(mul(F(n),P.r))}개.</p><p>무역 이익 = (교환 비율 − 기회비용) × 수량 = <mark>${G1} ${fd(g)}개</mark></p>`});}
+  {const n=lcm(P.hi.d,P.r.d)*ri(1,3)*(S.max>10?10*ri(1,4):1),g=mul(F(n),sub(P.hi,P.r));
+   V.push({stem:`교환 비율이 ${G0} 1개 = ${G1} ${fd(P.r)}개일 때, ${jo(im,'이','가')} ${G0} ${nf(n)}개를 수입하여 얻는 무역 이익은? (${jo(G0,'을','를')} 직접 생산할 때 포기해야 하는 ${G1}와 비교)`,ans:g,
+     wr:[mul(F(n),P.r),mul(F(n),P.hi),mul(F(n),sub(P.r,P.lo)),mul(F(n),sub(P.hi,P.lo))],u:G1,
+     exp:`<p>${ocWhy(1-P.xi,0)}</p><p>직접 생산하면 ${G1} ${nf(n)}×${fd(P.hi)} = ${fd(mul(F(n),P.hi))}개를 포기하지만, 수입하면 ${nf(n)}×${fd(P.r)} = ${fd(mul(F(n),P.r))}개만 내면 된다.</p><p>무역 이익 = <mark>${G1} ${fd(g)}개</mark></p>`});}
+  for(const g of[0,1]){const sp=[0,1].find(k=>comp(k)===g),bf=maxP(0,g)/2+maxP(1,g)/2,af=maxP(sp,g),d=af-bf;if(d<=0)continue;
+   V.push({stem:`특화 전 양국은 각각 노동을 두 재화에 절반씩 투입했다. 양국이 비교 우위 재화에 완전 특화하면 양국의 ${G[g]} 총생산량은 몇 개 증가하는가?`,ans:F(d),
+     wr:[F(af),F(bf),F(d*2),F(maxP(sp,g)/2)],u:G[g],
+     exp:`<p>${G[g]}에 비교 우위가 있는 나라는 ${C[sp]}이다. (${compShort()})</p><p>특화 전: 갑국 ${nf(maxP(0,g)/2)}개 + 을국 ${nf(maxP(1,g)/2)}개 = ${nf(bf)}개. 특화 후: ${C[sp]}만 ${nf(af)}개 생산.</p><p>증가량 = <mark>${nf(d)}개</mark></p>`});}
+  for(const k of[0,1])for(const g of[0,1]){const a=P.A[k][g],b=P.B[k][g],d=b-a;if(d<=0)continue;
+   V.push({graph:true,stem:`${GS} 교역 후 ${C[k]}의 ${G[g]} 소비량은 교역 전보다 몇 개 증가하였는가?`,ans:F(d),
+     wr:[F(b),F(a),F(d*2),F(maxP(k,g)-b>0?maxP(k,g)-b:d+a)],u:G[g],
+     exp:`<p>${C[k]}의 ${G[g]} 소비량은 A점 ${nf(a)}개에서 B점 ${nf(b)}개로 바뀌었다.</p><p>증가량 = <mark>${nf(d)}개</mark>. ${C[k]}은 비교 우위 재화 ${G[comp(k)]}에 특화한 뒤 교환해 이만큼 더 소비한다.</p>`});}
+  const pv=shuf(V).slice(0,2);
+  pv.forEach((v,i)=>{const id='n'+(i+1);
+    if(W)q.push({id,pts:3,type:'n',graph:v.graph,stem:v.stem.includes('몇 개')?v.stem:v.stem.replace('이익은?','이익은 몇 개인가?'),ans:v.ans,unit:`개 (${v.u})`,exp:v.exp});
+    else q.push(Object.assign({id,pts:3,type:'c',graph:v.graph,stem:v.stem,exp:v.exp},numMC(v.ans,v.wr,v.u)));});
+
+  // 교환 비율: 두 나라 기회비용 사이
+  const totExp=`<p>${G0} 1개의 기회비용은 ${ex} ${G1} ${fd(P.lo)}개, ${im} ${G1} ${fd(P.hi)}개다.</p><p>${ex}은 ${jo(G0,'을','를')} 수출하므로 ${G1} ${fd(P.lo)}개보다 <b>많이</b> 받아야, ${im}은 ${G1} ${fd(P.hi)}개보다 <b>적게</b> 내야 이익이다.</p><p>양국 모두 이익인 교환 비율: <mark>${G0} 1개당 ${G1} ${fd(P.lo)}개 초과 ${fd(P.hi)}개 미만</mark>. 경곗값에서는 한 나라의 이익이 0이다.</p>`;
+  if(W)q.push({id:'x1',pts:2,type:'r',stem:'양국이 비교 우위 재화에 완전 특화하여 교역할 때, <b>양국 모두</b> 이익을 얻을 수 있는 교환 비율의 범위를 쓰시오.',pre:`${G0} 1개당 ${G1}`,ans:[P.lo,P.hi],exp:totExp});
+  else{const vs=[P.r,P.lo,P.hi,outside(),F(P.lo.n,P.lo.d*2)].sort((a,b)=>val(a)-val(b));
+    q.push({id:'x1',pts:2,type:'c',stem:'양국이 비교 우위 재화에 완전 특화하여 교역할 때, <b>양국 모두</b> 이익을 얻을 수 있는 교환 조건으로 옳은 것은?',
+      opts:vs.map(r=>`${G0} 1개 : ${G1} ${fd(r)}개`),ans:vs.findIndex(r=>val(r)===val(P.r)),exp:totExp});}
+  const L5=[];
+  [P.lo,P.hi,P.r,outside()].forEach((m,i)=>{const e1=val(m)>val(P.lo),i1=val(m)<val(P.hi),who=e1&&i1?'양국 모두':e1?C[P.xi]+'만':C[1-P.xi]+'만';
+    const why=`${G0} 1개 = ${G1} ${fd(m)}개일 때 ${ex}의 1개당 이익 ${fd(sub(m,P.lo))}개, ${im}의 1개당 이익 ${fd(sub(P.hi,m))}개.`;
+    L5.push({grp:'m'+i,t:`${G0} 1개 = ${G1} ${fd(m)}개로 교환하면 ${who} 이익을 얻는다.`,ok:true,why});
+    L5.push({grp:'m'+i,t:`${G0} 1개 = ${G1} ${fd(m)}개로 교환하면 ${pick(['양국 모두',C[0]+'만',C[1]+'만'].filter(x=>x!==who))} 이익을 얻는다.`,ok:false,why});});
+  L5.push({grp:'rng',t:`양국 모두 이익을 얻는 교환 비율은 ${G0} 1개당 ${G1} ${fd(P.lo)}개 초과 ${fd(P.hi)}개 미만이다.`,ok:true,why:'두 나라의 기회비용 사이에 있어야 한다.'});
+  if(val(inv(P.hi))!==val(P.lo))L5.push({grp:'rng',t:`양국 모두 이익을 얻는 교환 비율은 ${G0} 1개당 ${G1} ${fd(inv(P.hi))}개 초과 ${fd(inv(P.lo))}개 미만이다.`,ok:false,why:`${G0} 1개당 ${G1}의 기회비용(${fd(P.lo)}, ${fd(P.hi)}) 사이여야 한다. 역수를 쓰면 안 된다.`});
+  for(const up of[true,false])L5.push({grp:'exp',t:`${jo(ex,'은','는')} ${G0} 1개를 수출할 때 ${G1}를 ${fd(P.lo)}개보다 ${up?'많이':'적게'} 받아야 이익을 얻는다.`,ok:up,why:`${ex}의 ${G0} 1개 기회비용이 ${G1} ${fd(P.lo)}개이므로, 이보다 많이 받아야 이익이다.`});
+  for(const k of[0,1])L5.push({grp:'cp',t:`교역에서 ${jo(C[k],'은','는')} ${jo(G0,'을','를')} 수출한다.`,ok:k===P.xi,why:`${G0}의 기회비용이 더 작은 ${C[P.xi]}이 ${G0}에 비교 우위가 있어 수출한다.`});
+  if(dom!==undefined)L5.push({grp:'dom',t:`${jo(C[dom],'은','는')} 두 재화 모두 절대 우위가 있으므로, 어떤 교환 비율에서도 ${jo(C[1-dom],'은','는')} 이익을 얻을 수 없다.`,ok:false,why:`교환 비율이 ${fd(P.lo)}~${fd(P.hi)} 사이면 절대 우위와 관계없이 양국 모두 이익이다.`});
+  if(P.cs.length>=2){const[a,b]=shuf(P.cs.slice()),up=val(b)>val(a),w=up?P.xi:1-P.xi;
+    for(const k of[0,1])L5.push({grp:'tc',t:`교환 비율이 ${G0} 1개당 ${G1} ${fd(a)}개에서 ${fd(b)}개로 바뀌면 ${C[k]}의 무역 이익이 커진다.`,ok:k===w,
+      why:`${G0} 1개와 바꾸는 ${G1}가 ${up?'많아지면':'적어지면'} ${G0} ${up?'수출국':'수입국'}인 ${C[w]}에 유리하다.`});}
+  const x2=toW(Object.assign(bogiQ(pickS(L5,2,2)),{id:'x2',pts:3,stem:bogiStem('교환 비율에 대한')}));x2.exp+=totExp;q.push(x2);
+  return q;
+}
+function buildPractice(){
   const G=P.G,W=S.style==='write',ex=C[P.xi],im=C[1-P.xi],G0=G[0],G1=G[1];
   const normA=s=>/없|같|아님/.test(s)?2:/갑/.test(s)?0:/을/.test(s)?1:-1;
   const normG=s=>{s=s.replace(/\s/g,'').toLowerCase();const i=[0,1].find(i=>{const g=G[i].toLowerCase();return s===g||s===g.replace(/재$/,'')});return i===undefined?-1:i};
@@ -221,7 +364,7 @@ function build(){
     abs(){const g=ri(0,1),w=absW(g);return ch({stem:`${G[g]} 생산에 절대 우위가 있는 나라는?`,opts:['갑국','을국','어느 나라도 없다(같다)'],ans:w<0?2:w,
       exp:`<p>${absWhy(g)}</p><p>${P.m==='cost'?'생산비 표에서는 숫자가 <b>작은</b> 쪽이':'생산량 표에서는 숫자가 <b>큰</b> 쪽이'} 우위다. 표의 종류부터 확인하자.</p>`},
       {stem:`${G[g]} 생산에 절대 우위가 있는 나라를 쓰시오.`,opts:['갑국','을국','없음'],ph:'갑국, 을국 또는 없음',norm:normA})},
-    abs2(){const d=[0,1].find(k=>absW(0)===k&&absW(1)===k);return ch({stem:'두 재화 <b>모두</b>에 절대 우위를 가진 나라는?',opts:['갑국','을국','없다'],ans:d===undefined?2:d,
+    abs2(){const d=domC();return ch({stem:'두 재화 <b>모두</b>에 절대 우위를 가진 나라는?',opts:['갑국','을국','없다'],ans:d===undefined?2:d,
       exp:`<p>${absWhy(0)}</p><p>${absWhy(1)}</p><p>${d===undefined?'두 재화 모두에서 앞서는 나라는 없다.':`<mark>${C[d]}</mark>이 두 재화 모두 절대 우위다. 그래도 비교 우위는 한 재화에만 있으므로 교역으로 양국 모두 이익을 얻을 수 있다.`}</p>`},
       {stem:'두 재화 <b>모두</b>에 절대 우위를 가진 나라를 쓰시오.',opts:['갑국','을국','없음'],ph:'갑국, 을국 또는 없음',norm:normA})},
     oc(){const k=ri(0,1),g=ri(0,1);return{type:'n',stem:`${C[k]}의 ${G[g]} 1개 생산의 기회비용은 ${G[1-g]} 몇 개인가?`,ans:occ(k,g),unit:`개 (${G[1-g]})`,
@@ -243,8 +386,8 @@ function build(){
       exp:`<p>${ex}은 ${jo(G0,'을','를')} 수출하고 ${jo(G1,'을','를')} 받는다. ${G0} 1개와 바꾸는 ${G1}가 ${up?'많아지면':'적어지면'} ${up?ex:im}에 유리하다.</p><p>${fd(a)}개 → ${fd(b)}개로 ${up?'늘었으므로':'줄었으므로'} <mark>${C[ans]}</mark>의 이익이 커지고, 상대국의 이익은 줄어든다. (두 비율 모두 ${fd(P.lo)}~${fd(P.hi)} 사이라 양국 모두 여전히 이익이다.)</p>`},
       {stem:`교환 비율이 ${G0} 1개 = ${G1} ${fd(a)}개에서 ${fd(b)}개로 바뀌면, 교역으로 얻는 이익이 더 커지는 나라를 쓰시오.`,opts:['갑국','을국','없음'],ph:'갑국 또는 을국',norm:normA})},
     gain(){const oE=P.oc[P.xi],nr=mul(F(P.n),P.r),no=mul(F(P.n),oE),gn=sub(nr,no);
-      return{type:'n',stem:`교환 비율이 ${G0} 1개 = ${G1} ${fd(P.r)}개일 때, ${jo(ex,'이','가')} ${G0} ${P.n}개를 수출하고 받은 ${G1}의 양은, ${G0} ${P.n}개를 만드는 데 쓴 노동으로 ${jo(G1,'을','를')} 직접 생산했을 때보다 몇 개 더 많은가?`,ans:gn,unit:'개',
-      exp:`<p>${ocWhy(P.xi,0)}</p><p>직접 생산: ${G1} ${P.n}×${fd(oE)} = ${fd(no)}개.</p><p>교역: ${G1} ${P.n}×${fd(P.r)} = ${fd(nr)}개.</p><p>무역 이익 = ${fd(nr)} − ${fd(no)} = <mark>${fd(gn)}개</mark>.</p>`}},
+      return{type:'n',stem:`교환 비율이 ${G0} 1개 = ${G1} ${fd(P.r)}개일 때, ${jo(ex,'이','가')} ${G0} ${nf(P.n)}개를 수출하고 받은 ${G1}의 양은, ${G0} ${nf(P.n)}개를 만드는 데 쓴 노동으로 ${jo(G1,'을','를')} 직접 생산했을 때보다 몇 개 더 많은가?`,ans:gn,unit:'개',
+      exp:`<p>${ocWhy(P.xi,0)}</p><p>직접 생산: ${G1} ${nf(P.n)}×${fd(oE)} = ${fd(no)}개.</p><p>교역: ${G1} ${nf(P.n)}×${fd(P.r)} = ${fd(nr)}개.</p><p>무역 이익 = ${fd(nr)} − ${fd(no)} = <mark>${fd(gn)}개</mark>.</p>`}},
     max(){const k=ri(0,1),g=ri(0,1),x=maxP(k,g);
       return{type:'n',stem:P.m==='cost'?`${jo(C[k],'이','가')} 모든 노동 시간을 ${G[g]} 생산에만 쓰면 ${jo(G[g],'을','를')} 최대 몇 개 생산할 수 있는가?`:`${C[k]}의 근로자 모두가 ${G[g]} 생산에만 종사하면 하루에 ${jo(G[g],'을','를')} 최대 몇 개 생산할 수 있는가?`,ans:F(x),unit:'개',
       exp:P.m==='cost'?`<p>${C[k]}의 총 노동 시간 ${nf(P.L[k])}시간 ÷ ${G[g]} 1개당 ${P.v[2*k+g]}시간 = <mark>${nf(x)}개</mark>.</p><p>이것이 생산 가능 곡선의 ${G[g]} 축 끝점이다.</p>`:`<p>근로자 ${P.L[k]}명 × 1명당 ${P.v[2*k+g]}개 = <mark>${nf(x)}개</mark>.</p><p>이것이 생산 가능 곡선의 ${G[g]} 축 끝점이다.</p>`}},
@@ -263,13 +406,13 @@ function mixQ(){
   {const k=ri(0,1),g=ri(0,1),w=absW(g);pool.push({t:`${jo(C[k],'은','는')} ${G[g]} 생산에 절대 우위가 있다.`,ok:w===k,why:absWhy(g)})}
   {const k=ri(0,1),g=ri(0,1),o=occ(k,g),wrong=val(o)===1?F(2):inv(o),tr=rnd()<.5;
    pool.push({t:`${C[k]}의 ${G[g]} 1개 생산의 기회비용은 ${G[1-g]} ${fd(tr?o:wrong)}개이다.`,ok:tr,why:ocWhy(k,g)})}
-  {const k=ri(0,1),g=ri(0,1);pool.push({t:`${jo(C[k],'은','는')} ${G[g]} 생산에 비교 우위가 있다.`,ok:comp(k)===g,why:`${G[0]}의 기회비용: 갑국 ${fd(P.oc[0])}, 을국 ${fd(P.oc[1])} → ${C[P.xi]}이 ${G[0]}, ${C[1-P.xi]}이 ${G[1]}에 비교 우위.`})}
+  {const k=ri(0,1),g=ri(0,1);pool.push({t:`${jo(C[k],'은','는')} ${G[g]} 생산에 비교 우위가 있다.`,ok:comp(k)===g,why:compShort()})}
   {const k=ri(0,1);pool.push(rnd()<.5
     ?{t:`${jo(C[k],'은','는')} 두 재화 모두에 비교 우위를 가진다.`,ok:false,why:'한 나라의 두 재화 기회비용은 서로 역수이므로, 두 재화 모두에 비교 우위를 가질 수 없다.'}
     :{t:'한 나라가 두 재화 모두에 비교 우위를 가질 수는 없다.',ok:true,why:'한 나라의 두 재화 기회비용은 서로 역수이므로 맞는 설명이다.'})}
-  const dom=[0,1].find(k=>absW(0)===k&&absW(1)===k);
+  const dom=domC();
   if(dom!==undefined)pool.push({t:`${jo(C[dom],'은','는')} 두 재화 모두 절대 우위에 있으므로, 교역을 해도 ${jo(C[1-dom],'은','는')} 이익을 얻을 수 없다.`,ok:false,why:`절대 우위가 없어도 기회비용이 더 작은 재화(비교 우위)에 특화하면 양국 모두 이익을 얻는다. ${C[1-dom]}은 ${G[comp(1-dom)]}에 비교 우위가 있다.`});
-  {const m=pick([P.r,P.lo,P.hi,F(Math.floor(val(P.hi))+(val(P.hi)%1?1:2))]),ok=val(m)>val(P.lo)&&val(m)<val(P.hi);
+  {const m=pick([P.r,P.lo,P.hi,outside()]),ok=val(m)>val(P.lo)&&val(m)<val(P.hi);
    pool.push({t:`${G[0]} 1개와 ${G[1]} ${fd(m)}개를 교환하면 양국 모두 이익을 얻는다.`,ok,why:`양국 모두 이익인 범위는 ${G[0]} 1개당 ${G[1]} ${fd(P.lo)}개 초과 ${fd(P.hi)}개 미만이다. ${fd(m)}${ok?'은 이 범위 안에 있다.':'은 범위 밖이거나 경곗값이라 한 나라의 이익이 0 이하가 된다.'}`})}
   {const a=ri(0,1),ok=val(P.oc[a])>val(P.oc[1-a]);pool.push({t:`${C[a]}의 ${G[0]} 생산 기회비용은 ${C[1-a]}보다 크다.`,ok,why:`${G[0]} 1개의 기회비용: 갑국 ${G[1]} ${fd(P.oc[0])}개, 을국 ${G[1]} ${fd(P.oc[1])}개.`})}
   pool.push({t:'양국이 비교 우위 재화에 특화하여 교역하면, 각국은 자국의 생산 가능 곡선 바깥쪽의 소비 조합을 달성할 수 있다.',ok:true,why:'특화와 교역으로 같은 자원으로 더 많은 재화를 소비할 수 있게 되며, 이것이 무역 이익이다.'});
@@ -278,7 +421,29 @@ function mixQ(){
   return{id:'mix',type:'m',stem:'위 자료에 대한 설명으로 옳은 것을 <b>모두</b> 고르시오.',opts:s.map(x=>x.t),ans:s.map((x,i)=>x.ok?i:-1).filter(i=>i>=0),
     exp:s.map((x,i)=>`<p><b>${K[i]}. ${x.ok?'옳음':'틀림'}</b> — ${x.why}</p>`).join('')};
 }
-
+const build=()=>S.tab==='exam'?buildExam():buildPractice();
+let gObs=[];
+function drawGraphs(){
+  gObs.forEach(o=>o.disconnect());gObs=[];
+  document.querySelectorAll('svg.ppf').forEach(s=>{const o=new ResizeObserver(()=>drawPPF(s,+s.dataset.k));o.observe(s);gObs.push(o)});
+}
+function drawPPF(s,k){
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const G=P.G,X=maxP(k,0),Y=maxP(k,1),A=P.A[k],B=P.B[k];
+  const xm=Math.max(X,B[0])*1.15,ym=Math.max(Y,B[1])*1.2,ml=62,mr=14,mt=34,mb=42;
+  const x=v=>ml+(W-ml-mr)*v/xm,y=v=>H-mb-(H-mb-mt)*v/ym;
+  const tw=t=>t.length*7.6;
+  const lab=(px,py,t,side,col)=>{let a=side,xx=side==='end'?px-9:px+9;if(a==='end'&&xx-tw(t)<ml){a='start';xx=px+9}if(a==='start'&&xx+tw(t)>W-2){a='end';xx=px-9}return`<text x="${xx}" y="${py}" text-anchor="${a}" style="fill:${col};font-weight:700">${t}</text>`};
+  const dash=(p,c)=>`<path d="M${x(p[0])} ${y(0)}V${y(p[1])}H${x(0)}" fill="none" stroke="${c}" stroke-dasharray="3 4" opacity=".6"/>`;
+  s.innerHTML=`<line x1="${x(0)}" y1="${y(0)}" x2="${W-mr}" y2="${y(0)}" stroke="var(--ink)"/><line x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${mt-14}" stroke="var(--ink)"/>
+    <text x="${x(0)+6}" y="${mt-18}" style="fill:var(--mute)">${G[1]}(개)</text><text x="${W-mr}" y="${H-6}" text-anchor="end" style="fill:var(--mute)">${G[0]}(개)</text>
+    <text x="${x(0)-6}" y="${y(0)+16}" text-anchor="end">0</text>
+    <text x="${x(0)-6}" y="${y(Y)+5}" text-anchor="end">${nf(Y)}</text><text x="${x(X)}" y="${y(0)+18}" text-anchor="middle">${nf(X)}</text>
+    ${dash(A,'var(--ink)')}${dash(B,'var(--red)')}
+    <line x1="${x(0)}" y1="${y(Y)}" x2="${x(X)}" y2="${y(0)}" stroke="var(--bink)" stroke-width="3"/>
+    <circle cx="${x(A[0])}" cy="${y(A[1])}" r="6" fill="var(--ink)"/><circle cx="${x(B[0])}" cy="${y(B[1])}" r="6" fill="var(--red)"/>
+    ${lab(x(A[0]),y(A[1])+20,`A(${nf(A[0])}, ${nf(A[1])})`,'end','var(--ink)')}${lab(x(B[0]),y(B[1])-10,`B(${nf(B[0])}, ${nf(B[1])})`,'start','var(--red)')}`;
+}
 function renderData(){
   const G=P.G;
   $('#pno').textContent=`자료 · 문제 ${S.count}`;
@@ -288,15 +453,17 @@ function renderData(){
 }
 const pens='<svg class="pen o" viewBox="0 0 52 52"><path d="M26 6C40 5 47 15 46 27C45 40 34 47 24 46C11 45 5 35 7 23C9 12 18 7 31 9"/></svg><svg class="pen x" viewBox="0 0 52 52"><path d="M8 46L44 6"/></svg>';
 function renderQs(){
-  $('#qs').innerHTML=Q.map((q,i)=>{
+  const graphBox=`<section class="gbox gtop" aria-label="그래프 자료"><h2>그래프 자료 · 교역 전후</h2><div class="gw">${C.map((c,k)=>`<div><p class="gcap">${c}</p><div class="fig gfig"><svg class="ppf" data-k="${k}" role="img" aria-label="${c} 생산 가능 곡선"></svg></div></div>`).join('')}</div><p class="note">파란 직선: 생산 가능 곡선(기울기 = ${P.G[0]} 1개의 기회비용), 검은 점 A: 교역 전 소비점, 빨간 점 B: 교역 후 소비점</p></section>`;
+  $('#qs').innerHTML=(Q.some(q=>q.graph)?graphBox:'')+Q.map((q,i)=>{
     let body;
     const inp=(id,ph,cls='')=>`<input id="${id}" class="${cls}" autocomplete="off" placeholder="${ph}" aria-label="답"${cls?' inputmode="decimal"':''}>`;
     if(q.type==='n')body=`<div class="opts"><div class="num"><input id="in-${q.id}" inputmode="decimal" autocomplete="off" placeholder="예: 3/2 또는 1.5" aria-label="답"><span>${q.unit}</span></div></div>`;
     else if(q.type==='t')body=`<div class="opts"><div class="num">${inp('in-'+q.id,q.ph)}</div></div>`;
     else if(q.type==='r')body=`<div class="opts"><div class="num"><span>${q.pre}</span>${inp(`in-${q.id}-0`,'예: 3/2','sm')}<span>개 초과</span>${inp(`in-${q.id}-1`,'예: 3','sm')}<span>개 미만</span></div></div>`;
     else if(q.type==='w')body=`<div class="opts"><div class="bogi">${q.opts.map((o,j)=>`<p><b>${K[j]}.</b> ${o}</p>`).join('')}</div><div class="num">${inp('in-'+q.id,'예: ㄱ, ㄷ')}</div></div>`;
-    else body=`<div class="opts">${q.opts.map((o,j)=>`<label class="opt" id="o-${q.id}-${j}"><input type="${q.type==='m'?'checkbox':'radio'}" name="r-${q.id}" value="${j}">${q.type==='m'?`<b>${K[j]}.</b> `:`<b>${'①②③④'[j]}</b> `}<span>${o}</span></label>`).join('')}</div>`;
-    return `<article class="q" id="q-${q.id}" data-i="${i}"><div class="qh"><span class="no">${i+1}${pens}</span><p class="stem"><span class="tag">${QT[q.id]}</span>${q.stem}</p></div>${body}<div class="foot"><button class="ghost peek" data-id="${q.id}">모르겠어요 · 해설 보기</button><span class="res"></span></div><div class="exp" hidden>${q.exp}</div></article>`;
+    else body=`<div class="opts">${q.bogi?`<div class="bogi">${q.bogi.map((o,j)=>`<p><b>${K[j]}.</b> ${o}</p>`).join('')}</div>`:''}<div class="${q.combo?'combo':'olist'}">${q.opts.map((o,j)=>`<label class="opt" id="o-${q.id}-${j}"><input type="${q.type==='m'?'checkbox':'radio'}" name="r-${q.id}" value="${j}">${q.type==='m'?`<b>${K[j]}.</b> `:`<b>${MK[j]}</b> `}<span>${o}</span></label>`).join('')}</div></div>`;
+    const gr='';
+    return `<article class="q" id="q-${q.id}" data-i="${i}"><div class="qh"><span class="no">${i+1}${pens}</span><p class="stem"><span class="tag">${QTSET[S.tab][q.id]}</span>${q.stem}${q.pts?` <span class="pts">[${q.pts}점]</span>`:''}</p></div>${gr}${body}<div class="foot"><button class="ghost peek" data-id="${q.id}">모르겠어요 · 해설 보기</button><span class="res"></span></div><div class="exp" hidden>${q.exp}</div></article>`;
   }).join('');
   for(const q of Q){const a=S.ans[q.id];if(a===undefined)continue;
     if(q.type==='r')[0,1].forEach(i=>$(`#in-${q.id}-${i}`).value=a[i]);
@@ -304,7 +471,7 @@ function renderQs(){
     else for(const j of[].concat(a)){const el=document.querySelector(`#o-${q.id}-${j} input`);if(el)el.checked=true}}
   for(const id of S.peek)if(!S.graded)lockPeek(id);
   if(S.graded)grade(true);
-  counter();
+  counter();drawGraphs();
 }
 function readAns(q){
   if(q.type==='r'){const a=[0,1].map(i=>$(`#in-${q.id}-${i}`).value.trim());return a.every(x=>x==='')?undefined:a}
@@ -327,7 +494,7 @@ function ansText(q){
   if(q.type==='n')return fd(q.ans)+'개';
   if(q.type==='t')return q.opts[q.ans];
   if(q.type==='r')return `${fd(q.ans[0])}개 초과 ${fd(q.ans[1])}개 미만`;
-  if(q.type==='c')return'①②③④'[q.ans]+' '+q.opts[q.ans];
+  if(q.type==='c')return MK[q.ans]+' '+q.opts[q.ans];
   return q.ans.map(i=>K[i]).join(', ');
 }
 function lockPeek(id){
@@ -338,27 +505,27 @@ function lockPeek(id){
 }
 function counter(){const n=Q.filter(q=>S.ans[q.id]!==undefined).length;$('#score').textContent=S.graded?$('#score').textContent:`답한 문항 ${n} / ${Q.length}`}
 
-const KEY='ct-stats-v1';
-const loadSt=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const KEY=()=>S.tab==='exam'?'ct-exam-v1':'ct-stats-v1';
+const loadSt=()=>{try{return JSON.parse(localStorage.getItem(KEY()))||{}}catch(e){return{}}};
 function renderStats(){
-  const st=loadSt(),t=st.total||0;
-  $('#tot').textContent=t?`지금까지 ${t}세트 · 문항 정답률 ${Math.round(100*(st.right||0)/(t*6))}%`:'아직 채점한 문제가 없어요. 문항 유형별 정답률이 여기에 쌓입니다.';
+  const st=loadSt(),t=st.total||0,TAGS=TAGSET[S.tab];
+  $('#tot').textContent=t?`지금까지 ${t}세트 · 문항 정답률 ${Math.round(100*(st.right||0)/(st.n||t*6))}%`:'아직 채점한 문제가 없어요. 문항 유형별 정답률이 여기에 쌓입니다.';
   $('#stats').innerHTML=Object.keys(TAGS).map(k=>{const[c,n]=st[k]||[0,0],p=n?Math.round(100*c/n):0;return`<div class="stat"><span>${TAGS[k]}</span><div class="bar"><i style="width:${p}%"></i></div><b>${n?p+'%':'—'}</b></div>`}).join('');
 }
 function grade(restore){
-  let right=0;const st=restore?null:loadSt();
+  let right=0,pt=0;const st=restore?null:loadSt(),tp=Q.reduce((s,q)=>s+(q.pts||0),0);
   for(const q of Q){
-    const ok=check(q),el=$('#q-'+q.id);if(ok)right++;
+    const ok=check(q),el=$('#q-'+q.id);if(ok){right++;pt+=q.pts||0}
     el.classList.add(ok?'ok':'no-ok');
     el.querySelectorAll('input').forEach(x=>x.disabled=true);
     const r=el.querySelector('.res');r.className='res '+(ok?'g':'b');r.innerHTML=ok?'정답':`${S.peek.includes(q.id)?'모름':S.ans[q.id]===undefined?'무응답':'오답'} · 정답 ${ansText(q)}`;
     if('cm'.includes(q.type))[].concat(q.ans).forEach(j=>$(`#o-${q.id}-${j}`).classList.add('right'));
     const ex=el.querySelector('.exp');ex.hidden=ok;el.querySelector('.peek').textContent=ok?'해설 보기':'해설 접기';
-    if(st){const c=CAT[q.id]||q.id;st[c]=st[c]||[0,0];st[c][1]++;if(ok)st[c][0]++}
+    if(st){const c=CATSET[S.tab][q.id]||q.id;st[c]=st[c]||[0,0];st[c][1]++;if(ok)st[c][0]++}
   }
-  if(st){st.total=(st.total||0)+1;st.right=(st.right||0)+right;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  if(st){st.total=(st.total||0)+1;st.right=(st.right||0)+right;st.n=(st.n||(st.total-1)*6)+Q.length;try{localStorage.setItem(KEY(),JSON.stringify(st))}catch(e){}}
   S.graded=true;S.right=right;
-  $('#score').textContent=`${Q.length}문항 중 ${right}개 정답`;
+  $('#score').textContent=`${Q.length}문항 중 ${right}개 정답`+(tp?` · ${pt} / ${tp}점`:'');
   $('#gradeBtn').textContent='새 문제';
   renderStats();renderSol();
 }
@@ -400,9 +567,14 @@ function renderSol(){
 function load(){seed=S.seed0;P=gen(S.mode,S.max);Q=build();renderData();renderQs();$('#sol').hidden=true;if(S.graded)renderSol()}
 const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
 function fresh(){
-  S={seed0:1+Math.floor(Math.random()*2147483000),mode:radio('mode'),max:+radio('max'),style:radio('style'),ans:{},peek:[],graded:false,count:(S?S.count:0)+1};
-  $('#gradeBtn').textContent='채점하기';load();window.scrollTo({top:0,behavior:'smooth'});
+  S={tab:hashTab(),seed0:1+Math.floor(Math.random()*2147483000),mode:radio('mode'),max:+radio('max'),style:radio('style'),ans:{},peek:[],graded:false,count:(S?S.count:0)+1};
+  $('#gradeBtn').textContent='채점하기';tabUI();load();renderStats();window.scrollTo({top:0,behavior:'smooth'});
 }
+const hashTab=()=>location.hash==='#exam'?'exam':'practice';
+function tabUI(){document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===S.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{const h=b.dataset.tab==='exam'?'#exam':'#practice';if(location.hash!==h)location.hash=h;else if(S.tab!==b.dataset.tab)fresh()}));
+$('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const o=document.querySelector(`.tabs button:not([data-tab="${S.tab}"])`);o.focus();o.click()});
+addEventListener('hashchange',()=>{if(hashTab()!==S.tab)fresh()});
 $('#qs').addEventListener('input',e=>{const q=Q[+e.target.closest('.q').dataset.i];const a=readAns(q);if(a===undefined)delete S.ans[q.id];else S.ans[q.id]=a;counter()});
 $('#qs').addEventListener('click',e=>{
   const b=e.target.closest('.peek');if(!b)return;const id=b.dataset.id,ex=$('#q-'+id+' .exp');
@@ -413,7 +585,7 @@ $('#gradeBtn').addEventListener('click',()=>{if(S.graded)fresh();else{grade(fals
 $('#newBtn').addEventListener('click',fresh);
 document.querySelectorAll('.seg input').forEach(r=>r.addEventListener('change',fresh));
 function start(d){
-  if(d&&d.seed0){S=d;S.max=S.max||1000;S.style=S.style||'choice';for(const[n,v]of[['mode',S.mode],['max',S.max],['style',S.style]]){const r=document.querySelector(`input[name=${n}][value="${v}"]`);if(r)r.checked=true}if(S.graded)$('#gradeBtn').textContent='새 문제';load()}else fresh();
+  if(d&&d.seed0){S=d;S.max=S.max||1000;S.style=S.style||'choice';S.tab=S.tab||hashTab();tabUI();for(const[n,v]of[['mode',S.mode],['max',S.max],['style',S.style]]){const r=document.querySelector(`input[name=${n}][value="${v}"]`);if(r)r.checked=true}if(S.graded)$('#gradeBtn').textContent='새 문제';load()}else fresh();
   renderStats();
 }
 const root=document.documentElement;
